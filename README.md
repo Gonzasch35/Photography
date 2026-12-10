@@ -1,8 +1,19 @@
-# React + Vite
+# Through My Eyes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web de fotografía de familias, bebés y bodas. React + Vite; la página se prerenderiza a HTML estático al compilar.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # desarrollo
+npm run build    # genera dist/ (HTML estático)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Textos: `src/components/*.jsx`
+- Fotos: `public/photos/` (WebP a 800, 1200 y 1600 px)
+- Colores y fuentes: el bloque `:root` de `index.html`
+- Sistema de diseño (taste-skill): `public/assets/`
+
+## Publicar en GitHub Pages
+
+Cada push a `main` publica la web con `.github/workflows/deploy.yml`.
+Una sola vez: en GitHub, Settings → Pages → Source: **GitHub Actions**.

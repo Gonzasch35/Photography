@@ -1,14 +1,15 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { BrowserRouter } from 'react-router-dom'
-import 'atropos/css'
+// The built page is prerendered static HTML (scripts/prerender.mjs), so production ships no React.
+// In development #root starts empty and React renders it once, before the kit starts.
+const loadKit = () => {
+  // The design-system kit lives in public/assets as plain files.
+  for (const file of ['system.js', 'motion/motion.js', 'layout/layout.js']) {
+    import(/* @vite-ignore */ new URL(`assets/${file}`, document.baseURI).href)
+  }
+}
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter>
-        <App />
-    </BrowserRouter>
-  </React.StrictMode>,
-)
+const container = document.getElementById('root')
+if (import.meta.env.DEV && container && !container.firstElementChild) {
+  import('./dev.jsx').then(({ mount }) => { mount(container); loadKit() })
+} else {
+  loadKit()
+}
