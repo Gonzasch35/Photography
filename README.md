@@ -15,5 +15,5 @@ npm run build    # genera dist/ (HTML estático)
 
 ## Publicar en GitHub Pages
 
-Cada push a `main` publica la web con `.github/workflows/deploy.yml`.
+Cada push a `master` publica la web con `.github/workflows/deploy.yml`.
 Una sola vez: en GitHub, Settings → Pages → Source: **GitHub Actions**.
