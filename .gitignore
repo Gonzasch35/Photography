@@ -12,6 +12,7 @@
 .DS_Store
 .idea
 .ssr
+.taste-skill
 .taste-skill/chrome-*
 .vscode/*
 disenos
