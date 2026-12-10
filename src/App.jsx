@@ -1,20 +1,24 @@
-import './App.css'
-import {Routes, Route} from 'react-router-dom'
-import NavBar from './components/NavBar'
-import Home from './views/Home'
-import Footer from './components/Footer'
+import NavBar from './components/NavBar.jsx'
+import Hero from './components/Hero.jsx'
+import SobreMi from './components/SobreMi.jsx'
+import Sesiones from './components/Sesiones.jsx'
+import Reservar from './components/Reservar.jsx'
+import Footer from './components/Footer.jsx'
 
-function App() {
-
+export default function App() {
   return (
-    <div className='relative min-h-screen w-full bg-rosa'>
+    <>
       <NavBar />
-      <Routes>
-        <Route path='/' element={<Home />}/>
-      </Routes>
+      <main id="top">
+        <Hero />
+        <SobreMi />
+        <Sesiones />
+        <Reservar />
+      </main>
       <Footer />
-    </div>
+      <nav className="actionbar" aria-label="Acciones rápidas">
+        <a className="btn btn--primary" href="#reservar">Reservar una sesión</a>
+      </nav>
+    </>
   )
 }
-
-export default App

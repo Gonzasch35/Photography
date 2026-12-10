@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
+// public/assets holds the design-system kit as plain files, so the bundle goes to build/
 export default defineConfig({
+  base: './',
   plugins: [react()],
+  build: { assetsDir: 'build' },
 })
